@@ -33,8 +33,8 @@
         "locator": "Section 4, printed p. 108 (PDF page 6), final sentence immediately before Section 5, following the special-case density series.",
         "path": "README.md",
         "prior_credit": "Graham, Witsenhausen and Spencer established convergence and the series on pp. 107–108 and asked about irrationality. Erdős and Graham asked for a proof of irrationality in 1979 and 1980. Chung, Erdős and Graham studied estimates for the complementary hitting density in 2002. Sean Eberhard computed a corrected decimal approximation in 2025. Google DeepMind’s Formal Conjectures records the irrationality statement as an open Lean target.",
-        "revision": "7e62fdb34e4ce8012d957ac95ae710ba1045550d",
-        "sha256": "66e4fdde25bcc54d25c956ce8fd2a134a7c2e78a30cf32144c467b9e39c3e5c5"
+        "revision": "8a7a24555abd50becc0689c5b151394046d1ad69",
+        "sha256": "5f9792706af072ae5787e61df9549cc6d8ee5ff8d24dc5f03761837d6b6bc134"
       },
       "state": "preparing",
       "target_digest": "b0937692b485832f56c2e70e39f42349af582f74fb49f2ceefd2eb6e06d1afbc"
