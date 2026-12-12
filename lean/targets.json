@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192353-2BD2-WeaklyTripleFreeSetConstantIsIrrational",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $N$, let $F(N)$ be the largest cardinality of a subset of $\\{1,\\ldots,N\\}$ containing no triple $\\{n,2n,3n\\}$. Is the limit $\\displaystyle\\lim_{N\\to\\infty}\\frac{F(N)}{N}$ irrational?",
+          "title": "Irrationality of the Weakly Triple-Free Set Constant",
+          "value": "A proof or refutation would determine whether a limiting extremal density arising from a simple multiplicative configuration is irrational."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，令 $F(N)$ 为 $\\{1,\\ldots,N\\}$ 中不含任何三元组 $\\{n,2n,3n\\}$ 的子集的最大基数。极限 $\\displaystyle\\lim_{N\\to\\infty}\\frac{F(N)}{N}$ 是无理数吗？",
+          "title": "弱无三元组集常数的无理性",
+          "value": "证明或否证该命题，可以确定一个由简单乘法构型产生的极值密度是否为无理数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ronald L. Graham",
+          "Hans S. Witsenhausen",
+          "Joel H. Spencer"
+        ],
+        "locator": "Section 4, printed p. 108 (PDF page 6), final sentence immediately before Section 5, following the special-case density series.",
+        "path": "README.md",
+        "prior_credit": "Graham, Witsenhausen and Spencer established convergence and the series on pp. 107–108 and asked about irrationality. Erdős and Graham asked for a proof of irrationality in 1979 and 1980. Chung, Erdős and Graham studied estimates for the complementary hitting density in 2002. Sean Eberhard computed a corrected decimal approximation in 2025. Google DeepMind’s Formal Conjectures records the irrationality statement as an open Lean target.",
+        "revision": "7e62fdb34e4ce8012d957ac95ae710ba1045550d",
+        "sha256": "66e4fdde25bcc54d25c956ce8fd2a134a7c2e78a30cf32144c467b9e39c3e5c5"
+      },
+      "state": "preparing",
+      "target_digest": "b0937692b485832f56c2e70e39f42349af582f74fb49f2ceefd2eb6e06d1afbc"
+    }
+  }
 }
