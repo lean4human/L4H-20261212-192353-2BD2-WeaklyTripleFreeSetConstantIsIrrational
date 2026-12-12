@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N equal to one the universe is the singleton containing one. At N equal to zero it is empty, and the isolated zero index cannot affect convergence at infinity.",
+      "clause": "finite-interval",
+      "conclusion": "For every positive N the source and the target begin with the same finite universe, including both endpoints.",
+      "definitions": "Finset.Icc 1 N is exactly the set of natural numbers m satisfying 1 ≤ m ≤ N. The powerset lists all of its subsets.",
+      "dependencies": "The identification uses the inclusive natural interval and the finite powerset in Mathlib. It is independent of the convergence theorem.",
+      "hypotheses": "The lower endpoint of one enforces positivity for every candidate element. Positivity of N holds eventually along atTop.",
+      "nonvacuity": "For each N the powerset includes the empty subset. For each positive N it also includes the singleton containing one.",
+      "quantifiers": "The source defines the extremum at each positive integer N. The local function F takes a natural endpoint, and atTop passes through every sufficiently large positive endpoint.",
+      "scope_and_credit": "The interval comes from Section 2 on printed page 104 and is carried into the one-variable instance in Section 4 on printed page 107.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N equal to one or two the full interval is feasible. At N equal to three a two-element subset is feasible and the three-element subset is forbidden, giving F(3) equal to two.",
+      "clause": "maximum-cardinality",
+      "conclusion": "For each positive N there is an admissible subset of size F(N), and every admissible subset has at most F(N) elements.",
+      "definitions": "Finset.card counts elements of a candidate. The supremum of a nonempty finite set of natural cardinalities is its greatest element.",
+      "dependencies": "The argument uses the finite supremum over natural numbers and the equivalence of the restricted filter with triple avoidance. The proof of convergence has no role in this finite maximum.",
+      "hypotheses": "Finiteness comes from the interval and its powerset. The filter leaves a nonempty family because the empty set satisfies every membership exclusion.",
+      "nonvacuity": "The family always includes a witness, and for N at least one there is a feasible singleton. Every candidate cardinality is bounded above by N.",
+      "quantifiers": "At every endpoint the supremum ranges over every admissible subset. It computes a maximum across the entire filtered powerset.",
+      "scope_and_credit": "The maximum of cardinalities is the quantity defined on printed page 104 and specialized on page 107. It is also the finite function F in the pinned E168 source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint floor(N/3) is tested, so n equal to one is checked when N equals three. When N is one or two, the multiplier interval is empty.",
+      "clause": "forbidden-triple",
+      "conclusion": "The retained subsets are exactly those containing no complete triple of the stated form.",
+      "definitions": "The disjunction of the three nonmembership statements is equivalent to excluding joint membership of n, 2n, and 3n. It allows individual members and pairs.",
+      "dependencies": "The restriction uses the characterization of natural division by three, namely that for positive n, n ≤ floor(N/3) exactly when 3n ≤ N. The pinned IntervalNonTernarySets uses the same interval and disjunction.",
+      "hypotheses": "The powerset guarantees S is contained in the interval. Under this containment, either a positive n is within the checked range or 3n exceeds the interval and is absent from S.",
+      "nonvacuity": "At N equal to three the condition accepts the subset containing one and two and rejects the subset containing one, two, and three. Both cases exercise the same filter.",
+      "quantifiers": "For a fixed S and endpoint N, the filter checks every natural n from one through floor(N/3). Any positive n that could give a triple wholly in S is in that range, since 3n belongs to the interval only if 3n ≤ N.",
+      "scope_and_credit": "Section 2 requires at least one missing form value for every positive argument. Section 4 applies this to the three forms x, 2x, and 3x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formal sequence is defined at zero by Lean's total real division, and this value does not affect atTop. At N equal to three the quotient is two thirds, which illustrates that the cast precedes division.",
+      "clause": "real-ratio",
+      "conclusion": "For every positive index the Lean sequence agrees with the real ratio on printed page 107 and in both frozen languages.",
+      "definitions": "The two real casts occur before division. Thus the quotient records the proportion of the interval occupied by a largest feasible subset.",
+      "dependencies": "This identification depends on the preceding maximum-cardinality clause and the canonical embedding of natural numbers into the reals.",
+      "hypotheses": "For positive N the denominator is nonzero, and the inclusion of every candidate in the interval gives 0 ≤ F(N) ≤ N.",
+      "nonvacuity": "For positive N the ratio is between zero and one, and it varies with the finite extremum. At N equal to one it is one and at N equal to three it is two thirds.",
+      "quantifiers": "At every natural index the sequence assigns a single real quotient. For the net at infinity, all sufficiently large indices are positive.",
+      "scope_and_credit": "Equation (11) on printed page 107 takes the ordinary limit of the cardinality of an extremal subset divided by N.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjusting or omitting the single zero index leaves the atTop limit unchanged. The finite endpoints at which a new multiplier is admitted remain part of the same sequence.",
+      "clause": "ordinary-limit",
+      "conclusion": "There is a unique real limit, by the convergence result and uniqueness of real limits. This is the number whose irrationality the paper and the frozen target ask about.",
+      "definitions": "The sequence fed to Tendsto is the real maximum-cardinality ratio. Its ordinary limit agrees with both its lower and upper limits after convergence.",
+      "dependencies": "Section 4 groups integers by their factor coprime to six, and every forbidden triple stays in one group. If d_k is the kth integer of the form 2^a 3^b, each group with at least k elements contributes the increment f(k) minus f(k-1) to the optimum. The normalized count of these groups is at most 1/d_k and tends to 1/(3d_k). The summable majorant given by the reciprocals of all these smooth numbers justifies the ordinary limit in equations (11) and (12).",
+      "hypotheses": "Section 4 supplies convergence for this exact family of triples. The target uses the resulting existence fact when relating its two possible verdicts to the published yes-or-no question.",
+      "nonvacuity": "The witness of convergence exists by the cited calculation. The negation of the full target therefore cannot be accounted for solely by failure of convergence.",
+      "quantifiers": "A single real L is chosen for the whole sequence. Tendsto along atTop to nhds L means every positive error tolerance holds for every sufficiently large natural endpoint.",
+      "scope_and_credit": "Equations (11) and (12) settle existence and give a series. The existence clause also aligns with the separate limit-exists variant in the pinned source, which has a proof placeholder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index cannot produce an alternative limiting value. For a convergent real sequence the upper limit in the pinned parts.ii is equal to its ordinary limit, so both possible answers agree across the formulations.",
+      "clause": "irrationality",
+      "conclusion": "A proof of the target establishes an irrational limit. A proof of its negation establishes that the existing limit is rational, since an irrational unique limit would supply the forbidden witness.",
+      "definitions": "Irrational L means that L is outside the image of the rational numbers in the reals. The conjunction applies this predicate to the ordinary limit of the sequence.",
+      "dependencies": "The equivalence uses convergence of the common extremal sequence, equality of its upper limit and limit, and the usual classical meaning of rationality as membership in the image of the rationals.",
+      "hypotheses": "Existence follows from the 1977 paper and uniqueness follows from real convergence. These facts are sufficient to compare both truth values with the question.",
+      "nonvacuity": "Existence supplies a unique object about which to give a yes or no answer. Neither the series representation nor the finite decimal prefix decides whether that object is rational.",
+      "quantifiers": "The existential quantifier ranges over real numbers. The convergence conjunct forces any witness to be the unique limit, so the irrationality predicate concerns that same number.",
+      "scope_and_credit": "The final sentence before Section 5 on printed page 108 poses the question. E168 separates it from asking the value, and the pinned parts.ii records an open statement with a proof placeholder.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44f8def351c0103771119177fcac47c7df34fca5a5f1ac34e62a0e6f7f86c8f0",
+  "repository": "lean4human/L4H-20261212-192353-2BD2-WeaklyTripleFreeSetConstantIsIrrational",
+  "reviewer_operation": "site-review-J8QOOjwZRaGKy54wWfBpY-jswRZmq1Q2uRp6yvdG7-8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 2 on printed page 104 takes the largest cardinality among subsets of the positive interval on which every positive argument leaves at least one form value absent. Section 4 on printed page 107 chooses x, 2x, and 3x, and equations (11) and (12) on pages 107 and 108 give convergence and the series for the critical density. Then the final sentence immediately before Section 5 asks whether that density is irrational. E168 lists this as a separate yes-or-no question after the value question. The frozen target preserves the finite maximum, exact forbidden configuration, real quotient, ordinary convergence, and irrationality. The cited convergence theorem and uniqueness of real limits make a proof and a refutation complete affirmative and negative answers, respectively. With the same sequence, the pinned parts.ii tests irrationality of the upper limit, which equals the ordinary limit by convergence.",
+  "source_digest": "5f9792706af072ae5787e61df9549cc6d8ee5ff8d24dc5f03761837d6b6bc134",
+  "target_id": "proposition"
+}

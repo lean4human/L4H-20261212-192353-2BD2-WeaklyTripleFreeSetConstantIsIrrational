@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $N$",
+      "id": "finite-interval",
+      "lean_fragment": "let F : ℕ → ℕ := fun N =>\n  ((Finset.Icc 1 N).powerset.filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the largest cardinality of a subset of $\\{1,\\ldots,N\\}$",
+      "id": "maximum-cardinality",
+      "lean_fragment": "((Finset.Icc 1 N).powerset.filter\n    (fun S => ∀ n ∈ Finset.Icc 1 (N / 3), n ∉ S ∨ 2 * n ∉ S ∨ 3 * n ∉ S)).sup\n    Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "containing no triple $\\{n,2n,3n\\}$",
+      "id": "forbidden-triple",
+      "lean_fragment": "∀ n ∈ Finset.Icc 1 (N / 3), n ∉ S ∨ 2 * n ∉ S ∨ 3 * n ∉ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ratio $F(N)/N$ is taken in $\\mathbb{R}$.",
+      "id": "real-ratio",
+      "lean_fragment": "(F N : ℝ) / (N : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The limit exists by Graham, Witsenhausen and Spencer’s 1977 theorem.",
+      "id": "ordinary-limit",
+      "lean_fragment": "∃ L : ℝ,\n  Filter.Tendsto (fun N : ℕ => (F N : ℝ) / (N : ℝ)) Filter.atTop (nhds L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the limit $\\displaystyle\\lim_{N\\to\\infty}\\frac{F(N)}{N}$ irrational?",
+      "id": "irrationality",
+      "lean_fragment": "∃ L : ℝ,\n  Filter.Tendsto (fun N : ℕ => (F N : ℝ) / (N : ℝ)) Filter.atTop (nhds L) ∧\n  Irrational L",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8a7a24555abd50becc0689c5b151394046d1ad69",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether the limiting proportion occupied by a largest subset avoiding the specified triples is irrational. A proof would establish irrationality, and a refutation would establish rationality.",
+      "credit": "Ronald L. Graham, Hans S. Witsenhausen, and Joel H. Spencer established convergence, gave a reciprocal series for the density, and asked whether it is irrational in 1977. Paul Erdős and Ronald L. Graham later restated the question.",
+      "motivation": "A positive integer together with its double and its triple gives a simple pattern to forbid. The limiting density of the largest subsets that avoid the pattern raises a question about rationality.",
+      "statement": "For each positive integer $N$, let $F(N)$ be the largest cardinality of a subset of $\\{1,\\ldots,N\\}$ containing no triple $\\{n,2n,3n\\}$. Is the limit $\\displaystyle\\lim_{N\\to\\infty}\\frac{F(N)}{N}$ irrational?",
+      "title": "Irrationality of the Weakly Triple-Free Set Constant"
+    },
+    "zh": {
+      "contribution": "形式命题询问有限区间中避开这些三元组的子集所占最大比例的极限是否为无理数。证明该命题可确定极限为无理数，否证该命题可确定极限为有理数。",
+      "credit": "罗纳德·格雷厄姆、汉斯·维岑豪森和乔尔·斯宾塞于一九七七年证明了极限存在，给出了密度的倒数级数表达式，并询问该密度是否为无理数。保罗·埃尔德什和罗纳德·格雷厄姆后来重述了这个问题。",
+      "motivation": "一个正整数及其两倍和三倍构成一个简单的三元组。避开所有这样的三元组会产生一个极值密度，而这个密度的算术性质更难确定。",
+      "statement": "对每个正整数 $N$，令 $F(N)$ 为 $\\{1,\\ldots,N\\}$ 中不含任何三元组 $\\{n,2n,3n\\}$ 的子集的最大基数。极限 $\\displaystyle\\lim_{N\\to\\infty}\\frac{F(N)}{N}$ 是无理数吗？",
+      "title": "弱无三元组集常数的无理性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192353-2BD2-WeaklyTripleFreeSetConstantIsIrrational",
+  "review_scope": {
+    "boundary_cases": "At endpoint zero the finite interval is empty and this index is irrelevant at infinity. Endpoints one and two allow every subset, while at endpoint three only the full interval is excluded. A multiplier equal to the integer part of N divided by three is included and matters when its triple lies within the interval.",
+    "correspondence": {
+      "conclusion": "The target asks for a real number that is both the ordinary limit of the real quotient and irrational. Existence and uniqueness of the limit give exactly the positive answer, and negating the target gives the negative answer.",
+      "correspondence": "The maximizing families agree for every positive endpoint. Section 4 proves the ordinary limit exists, so its limit equals the paper's lower limit and the upper limit in the pinned parts.ii statement.",
+      "definitions": "For each finite interval from 1 through N, the target filters its powerset by the triple condition and takes the supremum of cardinalities. It casts both the maximum and the interval endpoint to real numbers before division.",
+      "hypotheses": "The source uses positive integer endpoints and positive integer multipliers. Lean's endpoint is a natural number tending to infinity, so the permitted value zero is outside the relevant tail. Testing positive multipliers up to the natural quotient N divided by 3 covers every triple within the interval.",
+      "reviewer": "site-review-J8QOOjwZRaGKy54wWfBpY-jswRZmq1Q2uRp6yvdG7-8",
+      "scope": "The proposition addresses the standalone irrationality question. E168 also asks for the value of the density, and the paper separately discusses smooth-number subset sizes and their residue patterns.",
+      "source_statement": "Section 2, printed page 104, defines the extremal cardinality and critical density for positive arguments. Section 4 specializes the forms to x, 2x, and 3x on printed page 107. Its final sentence on printed page 108 asks whether that critical density is irrational. The E168 entry repeats this as its second question."
+    },
+    "dependencies": "The finite target uses Mathlib natural intervals, powersets and finite suprema, together with real division, convergence along atTop and real irrationality. The independent mathematical correspondence uses convergence in Section 4, equations (11) and (12), of Graham, Witsenhausen and Spencer. The pinned Formal Conjectures statement provides a separate comparison.",
+    "domains": "The endpoints and multipliers are positive integers in the source, the candidates are finite sets of natural numbers, the cardinality is natural, and the quotient and limiting value are real.",
+    "nonvacuity": "The empty subset is admissible at every endpoint. For positive endpoints a singleton is admissible, and every candidate has at most N elements. The finite set of cardinalities therefore has an attained maximum. The paper proves convergence to a unique real number, so a negative answer determines that number to be rational.",
+    "preparer": "site-publication-8a7a24555abd50becc0689c5b151394046d1ad69",
+    "reviewer": "site-review-J8QOOjwZRaGKy54wWfBpY-jswRZmq1Q2uRp6yvdG7-8",
+    "source_sha256": "5f9792706af072ae5787e61df9549cc6d8ee5ff8d24dc5f03761837d6b6bc134",
+    "target_digest": "b0937692b485832f56c2e70e39f42349af582f74fb49f2ceefd2eb6e06d1afbc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ronald L. Graham",
+      "Hans S. Witsenhausen",
+      "Joel H. Spencer"
+    ],
+    "locator": "Section 4, printed p. 108 (PDF page 6), final sentence immediately before Section 5, following the special-case density series.",
+    "path": "README.md",
+    "prior_credit": "Graham, Witsenhausen and Spencer established convergence and the series on pp. 107–108 and asked about irrationality. Erdős and Graham asked for a proof of irrationality in 1979 and 1980. Chung, Erdős and Graham studied estimates for the complementary hitting density in 2002. Sean Eberhard computed a corrected decimal approximation in 2025. Google DeepMind’s Formal Conjectures records the irrationality statement as an open Lean target.",
+    "revision": "8a7a24555abd50becc0689c5b151394046d1ad69",
+    "sha256": "5f9792706af072ae5787e61df9549cc6d8ee5ff8d24dc5f03761837d6b6bc134"
+  },
+  "source_digest": "5f9792706af072ae5787e61df9549cc6d8ee5ff8d24dc5f03761837d6b6bc134",
+  "sources": {
+    "README.md": {
+      "sha256": "5f9792706af072ae5787e61df9549cc6d8ee5ff8d24dc5f03761837d6b6bc134"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet F : ℕ → ℕ := fun N =>\n  ((Finset.Icc 1 N).powerset.filter\n    (fun S => ∀ n ∈ Finset.Icc 1 (N / 3), n ∉ S ∨ 2 * n ∉ S ∨ 3 * n ∉ S)).sup\n    Finset.card\n∃ L : ℝ,\n  Filter.Tendsto (fun N : ℕ => (F N : ℝ) / (N : ℝ)) Filter.atTop (nhds L) ∧\n  Irrational L\n\n)\n",
+    "state": "preparing",
+    "target_digest": "b0937692b485832f56c2e70e39f42349af582f74fb49f2ceefd2eb6e06d1afbc"
+  },
+  "target_id": "proposition"
+}
