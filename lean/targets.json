@@ -24,6 +24,30 @@
           "value": "证明或否证该命题，可以确定一个由简单乘法构型产生的极值密度是否为无理数。"
         }
       },
+      "review": {
+        "boundary_cases": "At endpoint zero the finite interval is empty and this index is irrelevant at infinity. Endpoints one and two allow every subset, while at endpoint three only the full interval is excluded. A multiplier equal to the integer part of N divided by three is included and matters when its triple lies within the interval.",
+        "correspondence": {
+          "conclusion": "The target asks for a real number that is both the ordinary limit of the real quotient and irrational. Existence and uniqueness of the limit give exactly the positive answer, and negating the target gives the negative answer.",
+          "correspondence": "The maximizing families agree for every positive endpoint. Section 4 proves the ordinary limit exists, so its limit equals the paper's lower limit and the upper limit in the pinned parts.ii statement.",
+          "definitions": "For each finite interval from 1 through N, the target filters its powerset by the triple condition and takes the supremum of cardinalities. It casts both the maximum and the interval endpoint to real numbers before division.",
+          "hypotheses": "The source uses positive integer endpoints and positive integer multipliers. Lean's endpoint is a natural number tending to infinity, so the permitted value zero is outside the relevant tail. Testing positive multipliers up to the natural quotient N divided by 3 covers every triple within the interval.",
+          "reviewer": "site-review-J8QOOjwZRaGKy54wWfBpY-jswRZmq1Q2uRp6yvdG7-8",
+          "scope": "The proposition addresses the standalone irrationality question. E168 also asks for the value of the density, and the paper separately discusses smooth-number subset sizes and their residue patterns.",
+          "source_statement": "Section 2, printed page 104, defines the extremal cardinality and critical density for positive arguments. Section 4 specializes the forms to x, 2x, and 3x on printed page 107. Its final sentence on printed page 108 asks whether that critical density is irrational. The E168 entry repeats this as its second question."
+        },
+        "dependencies": "The finite target uses Mathlib natural intervals, powersets and finite suprema, together with real division, convergence along atTop and real irrationality. The independent mathematical correspondence uses convergence in Section 4, equations (11) and (12), of Graham, Witsenhausen and Spencer. The pinned Formal Conjectures statement provides a separate comparison.",
+        "domains": "The endpoints and multipliers are positive integers in the source, the candidates are finite sets of natural numbers, the cardinality is natural, and the quotient and limiting value are real.",
+        "evidence": {
+          "audit_sha256": "1eebc8197908e3244f35adbbfdb782f89c45b1d021952dbdad4bc0dd1da19d80",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44f8def351c0103771119177fcac47c7df34fca5a5f1ac34e62a0e6f7f86c8f0"
+        },
+        "nonvacuity": "The empty subset is admissible at every endpoint. For positive endpoints a singleton is admissible, and every candidate has at most N elements. The finite set of cardinalities therefore has an attained maximum. The paper proves convergence to a unique real number, so a negative answer determines that number to be rational.",
+        "preparer": "site-publication-8a7a24555abd50becc0689c5b151394046d1ad69",
+        "reviewer": "site-review-J8QOOjwZRaGKy54wWfBpY-jswRZmq1Q2uRp6yvdG7-8",
+        "source_sha256": "5f9792706af072ae5787e61df9549cc6d8ee5ff8d24dc5f03761837d6b6bc134",
+        "target_digest": "b0937692b485832f56c2e70e39f42349af582f74fb49f2ceefd2eb6e06d1afbc"
+      },
       "source": {
         "authors": [
           "Ronald L. Graham",
@@ -36,7 +60,7 @@
         "revision": "8a7a24555abd50becc0689c5b151394046d1ad69",
         "sha256": "5f9792706af072ae5787e61df9549cc6d8ee5ff8d24dc5f03761837d6b6bc134"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b0937692b485832f56c2e70e39f42349af582f74fb49f2ceefd2eb6e06d1afbc"
     }
   }
